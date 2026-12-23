@@ -1,55 +1,184 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>leaspacio, written by hand</title>
-<meta name="description" content="Write a letter, find a small gift to put beside it. Letter guides, matched sets and gifts for friends, family and partners.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>leaspacio</title>
+<meta name="description" content="Calendars and personal letters by Lea, and a quiet place to find a gift idea.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-</head><body>
+</head>
+<body>
+
+<!-- Patterns that the line drawings use for shading -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<pattern id="hs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v5" stroke="#262624" stroke-width=".6"/></pattern>
-<pattern id="hg" width="3.400" height="3.400" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><path d="M0 0h3.400v3.400H0z" fill="#fdfcf9"/><path d="M0 0v3.400" stroke="#013220" stroke-width="1.300"/></pattern></defs></svg>
-<header><span class="hand">leaspacio</span><nav class="ways" aria-label="Page"><a href="#for-you">For yourself</a><a href="#guides">What to write</a><a href="#sets">Sets</a><a href="#dates">Dates</a></nav></header>
-<main id="home">
-<div id="spread">
-<section id="letter" aria-label="Your letter">
-<div id="ruled"><h1 class="hand"><span class="wet">Dear <select id="who" aria-label="Who is it for"></select>,</span><span class="wet"><select id="occ" aria-label="Occasion"></select>.</span></h1>
-<textarea id="msg" class="hand wet" aria-label="Your note" spellcheck="false"></textarea>
-<div id="own"><canvas id="ownc" role="img" aria-label="Blank lines to write on with the pen"></canvas>
-<svg id="pen" viewBox="0 0 34 320" aria-hidden="true"><g stroke="#262624" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 320L8 290q-2-10 2-18h14q4 8 2 18z" fill="#fff"/><path d="M17 317v-25" fill="none"/><circle cx="17" cy="290" r="2" fill="#262624"/><path d="M9 272l-1-40h18l-1 40q-8 3-16 0z" fill="#013220"/><path d="M6 226h22v7H6z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="url(#hg)"/><path d="M4 138h26v5H4z" fill="#fff"/></g></svg></div>
-</div>
-<div class="under penbar"><span id="penhint">Drag the pen to sign it, or add your own lines.</span><button type="button" class="t" id="undo" hidden>Undo</button><button type="button" class="t" id="clear" hidden>Clear the ink</button><button type="button" class="t" id="allhand" aria-pressed="false">Write it all by hand</button></div>
-<div class="under"><span id="wordhint">Change an underlined word, or write over the note.</span><button type="button" class="t" id="again">Suggest another note</button><a class="t back" href="#keep">Finish the letter</a></div>
-</section>
-<section id="right" aria-label="The gift">
-<p id="want">Together with a gift up to <select id="max" aria-label="Budget"></select> that feels <select id="mood" aria-label="Mood"></select></p>
-<div id="gift" aria-live="polite"></div>
-</section>
-</div>
-<section class="wide" id="why"><p class="hand">Everything goes around fast. Writing keeps us grounded.</p><div><p>A message on a screen is read and scrolled away. A note on paper is kept in a drawer and found again.</p><p>So take what you wrote above, pick up a pen, and copy it out slowly. The gift goes beside it.</p></div></section>
-<section class="wide" id="self"><p class="hand">And one letter for you.</p><div><p>Some letters should go to yourself. Tell me what you like and how you are, and I will write one to you, by hand. With a gift, or just the letter. You choose whether it comes by post or as a picture.</p><p id="selfc" class="soft" style="margin-top:12px"></p><div class="row"><a class="btn" href="#for-you">Ask for a letter</a></div></div></section>
-<section class="wide" id="others"><h2>Other gifts to put beside it</h2><ul id="rows"></ul></section>
-<section class="wide" id="sets"><h2>Everything for one good letter</h2><p class="lead">A gift, a pen and paper, chosen to go together.</p><div id="setl"></div></section>
-<section class="wide" id="guides"><h2>When the words are hard to find</h2><ul id="guidel"></ul></section>
-<section class="wide" id="dates"><h2>The days you do not want to miss</h2><p class="lead">Add a name and a day. You will see when to sit down and write, two weeks before.</p>
-<div class="two"><div><form id="df"><label for="dn">Name<input id="dn" maxlength="40" autocomplete="off" required></label><label for="dd">Day<input id="dd" type="date" required></label><button class="btn">Add</button></form><ul id="dl"></ul></div>
-<div class="mail"><p class="soft">The reminder email. This is a preview, and email is not switched on yet.</p><hr><p><b>Two weeks until <span id="mn"></span></b></p><p class="hand">Time to find a pen.</p><p>There are two weeks left, which is enough for a letter written slowly and a gift that arrives in time.</p><p style="margin-top:12px"><u>Start the letter</u></p><hr><p class="soft">You asked for this one reminder. Stop it at any time with one click.</p></div></div></section>
-<section class="wide" id="abc"><div class="hand" id="up" aria-hidden="true"></div><div class="hand" id="lo" aria-hidden="true"></div><p>Every handwritten word here comes from one real alphabet, written with a pen in a notebook and redrawn stroke by stroke.</p></section>
+  <pattern id="hs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v5" stroke="#262624" stroke-width=".6"/></pattern>
+  <pattern id="hg" width="3.4" height="3.4" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><path d="M0 0h3.4v3.4H0z" fill="#fdfcf9"/><path d="M0 0v3.4" stroke="#013220" stroke-width="1.3"/></pattern>
+</defs></svg>
+
+<header>
+  <a class="hand logo" href="#home">leaspacio</a>
+  <nav aria-label="Main">
+    <a href="#home">Calendars and letters</a>
+    <a href="#gifts">Gift ideas</a>
+  </nav>
+</header>
+
+<!-- ============ First tab: the landing page ============ -->
+<main id="home" class="view">
+  <section id="paper">
+    <h1 class="hand">Take your time.<br>Write it by hand.</h1>
+    <div id="lines">
+      <canvas id="ink" role="img" aria-label="Try it yourself: ruled lines to write on with the pen"></canvas>
+      <svg id="pen" viewBox="0 0 34 320" aria-hidden="true"><g stroke="#262624" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 320L8 290q-2-10 2-18h14q4 8 2 18z" fill="#fff"/><path d="M17 317v-25" fill="none"/><circle cx="17" cy="290" r="2" fill="#262624"/><path d="M9 272l-1-40h18l-1 40q-8 3-16 0z" fill="#013220"/><path d="M6 226h22v7H6z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="url(#hg)"/><path d="M4 138h26v5H4z" fill="#fff"/></g></svg>
+    </div>
+    <p class="hint"><span>Write to someone you love. That can be you, too.</span> <button type="button" id="clear" class="link" hidden>New sheet</button></p>
+  </section>
+
+  <section id="products" aria-label="What I make">
+    <article>
+      <a class="picture" href="#calendar" aria-label="See the 2027 calendar"><img src="calendar/cover.webp" width="1100" height="810" alt="Three pages of the calendar, with February and its red bookshelf on top"></a>
+      <h2>The 2027 calendar</h2>
+      <p>Twelve months, each with its own photograph.</p>
+      <p class="price" id="calendar-price"></p>
+      <a class="button" href="#calendar">See the calendar</a>
+    </article>
+    <article>
+      <div class="picture">
+        <svg viewBox="0 0 320 240" aria-hidden="true"><g stroke="#262624" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+          <path d="M96 30h128v130H96z"/>
+          <path d="M114 58q6-14 10 0t10 0 10 0 9-3M114 82h84M114 102h92M114 122h58" fill="none" stroke="#013220"/>
+          <path d="M66 104v110h188V104l-94 66z"/><path d="M66 214l72-60M254 214l-72-60" fill="none"/>
+          <circle cx="160" cy="172" r="13" fill="url(#hg)"/>
+          <path d="M40 214h240" fill="none"/></g></svg>
+      </div>
+      <h2>A letter for you</h2>
+      <p>Tell me a little about yourself, and I will write to you by hand. It comes by post, or as a picture.</p>
+      <p class="price" id="letter-price"></p>
+      <a class="button" href="#letter">Ask for a letter</a>
+    </article>
+  </section>
+
+  <section id="belief"><p class="hand">Everything goes around fast. Writing keeps us grounded.</p></section>
+
+  <!-- Lea's alphabet. script.js fills in the letters -->
+  <section id="alphabet">
+    <div id="letters" class="hand" aria-hidden="true"></div>
+    <p class="soft">Every handwritten word here comes from one real alphabet, written with a pen in a notebook and redrawn stroke by stroke.</p>
+  </section>
 </main>
-<article class="art" id="guide" hidden></article>
-<section id="youv" hidden><div class="say"><a class="back" href="#self">Back</a><h1 class="hand">Dear you,</h1><p style="font-size:21px;line-height:1.5">You remember everyone else. This one is for you.</p><p>Tell me a little about yourself. I will read it, sit down with a pen, and write a letter that is meant for you and nobody else.</p><p>I write every letter myself. No templates, and no machine writes it for me.</p><p class="hand">Lea</p><p id="svc" class="soft"></p><p class="soft">I am a friend with a pen, not a counsellor. If things feel too heavy right now, please talk to someone close to you or to a helpline in your country.</p></div>
-<div><form id="yf" autocomplete="off">
-<div><label class="q" for="yn">What should I call you?</label><input type="text" id="yn" maxlength="40" required></div>
-<fieldset><legend>What would you like?</legend><div class="pick"><label><input type="radio" name="kind" id="k1" value="letter" checked><span>Just a letter</span></label><label><input type="radio" name="kind" id="k2" value="gift"><span>A letter and a gift</span></label></div></fieldset>
-<fieldset><legend>How should it reach you?</legend><div class="pick"><label><input type="radio" name="way" id="d1" value="post" checked><span>By post, on paper</span></label><label><input type="radio" name="way" id="d2" value="digital"><span>Digital, as a picture</span></label></div><small id="ydn" aria-live="polite"></small></fieldset>
-<div id="yg" hidden><label class="q" for="ygift">Which gift?</label><select id="ygift"></select><small id="ygn"></small></div>
-<div><label class="q" for="yl">What do you like?</label><small>Colours, songs, food, places, small habits.</small><input type="text" id="yl" maxlength="160"></div>
-<fieldset><legend>What should the letter do?</legend><div class="pick" id="yw"></div></fieldset>
-<div><label class="q" for="yt">Anything you want me to know?</label><small>A few notes are enough. Share only what you are happy for me to read.</small><textarea id="yt" maxlength="1200"></textarea></div>
-<div><button class="btn">Read it through</button><small>This is a preview. Nothing is sent, and nothing is saved.</small></div></form>
-<div id="yr" hidden tabindex="-1"><p>This is how your request would reach me.</p><div class="page"><p class="hand" id="ym"></p></div><ul id="ysum"></ul><p class="soft" style="margin-top:12px">Requests are not open yet, so there is nothing to pay and this stays on your screen.</p></div></div></section>
-<section id="keepv" hidden><div><a class="back" href="#letter">Back to your letter</a><h1 class="hand">Now, by hand</h1><p>Your letter is ready. Keep it as it is, or choose the tracing page: print it, take your pen and go over the pale words slowly. By the last line it is your own letter.</p>
-<div class="row" role="group" aria-label="Page style"><button type="button" class="btn" data-ink="1">In ink</button><button type="button" class="btn" data-ink="0">For tracing</button></div>
-<div class="row"><button type="button" class="btn q" id="save" hidden>Save as a picture</button><button type="button" class="btn q" id="print" hidden>Print</button><button type="button" class="btn q" id="copy">Copy the words</button></div><p id="said" role="status" class="soft" style="margin-top:12px"></p></div><canvas id="sheet" width="1240" height="1754" role="img"></canvas></section>
-<footer><p id="disc"></p><p>Prices are a rough guide, not shop prices. Check the price, seller and delivery date in the shop before you buy.</p><label for="shop">Amazon shop to open<select id="shop"></select></label></footer>
-<script src="script.js"></script></body></html>
+
+<!-- ============ Second tab: gift ideas ============ -->
+<main id="gifts" class="view" hidden>
+  <h1 class="hand">Gift ideas</h1>
+  <p id="sentence">
+    Something for <select id="who" aria-label="Who it is for"></select>
+    for <select id="occasion" aria-label="Occasion"></select>,
+    up to <select id="budget" aria-label="Budget"></select>,
+    that feels <select id="mood" aria-label="Mood"></select>.
+  </p>
+  <label id="searchbox">Or search <input type="search" id="search" placeholder="tea, paper, garden" autocomplete="off"></label>
+  <p id="count" class="soft" role="status"></p>
+  <ul id="list"></ul>
+  <button type="button" id="more" class="button plain" hidden>Show more ideas</button>
+  <p id="credit" class="soft"></p>
+</main>
+
+<!-- ============ The calendar: all twelve months, then the request form ============ -->
+<main id="calendar" class="view" hidden>
+  <div class="intro">
+    <a class="back" href="#home">Back</a>
+    <h1 class="hand">The calendar</h1>
+    <p>Twelve months of 2027, each with its own photograph. Choose a month to see it larger.</p>
+    <button type="button" class="button" id="to-form">Ask for a calendar</button>
+  </div>
+  <div id="months">
+    <div class="row">
+      <button type="button"><img src="calendar/01-january.webp" width="1529" height="1020" loading="lazy" alt="January 2027: an aeroplane wing above the clouds at first light"></button>
+      <button type="button"><img src="calendar/02-february.webp" width="1529" height="1020" loading="lazy" alt="February 2027: a wooden bookcase with red shelves"></button>
+      <button type="button"><img src="calendar/03-march.webp" width="1529" height="1020" loading="lazy" alt="March 2027: a small coffee bar with hanging lamps"></button>
+    </div>
+    <div class="row">
+      <button type="button"><img src="calendar/04-april.webp" width="1529" height="1020" loading="lazy" alt="April 2027: white cherry blossom against a blue sky"></button>
+      <button type="button" class="tall"><img src="calendar/05-may.webp" width="1020" height="1529" loading="lazy" alt="May 2027: colourful houses and boats along a harbour"></button>
+      <button type="button"><img src="calendar/06-june.webp" width="1529" height="1020" loading="lazy" alt="June 2027: a tall clock tower under a blue sky"></button>
+    </div>
+    <div class="row">
+      <button type="button"><img src="calendar/07-july.webp" width="1529" height="1020" loading="lazy" alt="July 2027: an acacia tree at sunset"></button>
+      <button type="button"><img src="calendar/08-august.webp" width="1529" height="1020" loading="lazy" alt="August 2027: a seagull over the waves"></button>
+      <button type="button" class="tall"><img src="calendar/09-september.webp" width="1020" height="1529" loading="lazy" alt="September 2027: zebras grazing under tall trees"></button>
+    </div>
+    <div class="row">
+      <button type="button"><img src="calendar/10-october.webp" width="1529" height="1020" loading="lazy" alt="October 2027: city towers in evening light"></button>
+      <button type="button"><img src="calendar/11-november.webp" width="1529" height="1020" loading="lazy" alt="November 2027: a cup of coffee beside two magazines"></button>
+      <button type="button"><img src="calendar/12-december.webp" width="1529" height="1020" loading="lazy" alt="December 2027: a street food stall with a striped roof"></button>
+    </div>
+  </div>
+  <div class="order" id="calendar-order">
+  <div>
+    <h2 class="hand">One for your year</h2>
+    <p class="price" id="calendar-price-2"></p>
+    <p class="todo-line">Still to come: the price, the size, and whether it is printed or digital.</p>
+  </div>
+  <div>
+    <form data-order="calendar" autocomplete="off">
+      <label>What is your name?<input type="text" name="name" maxlength="40" required></label>
+      <label>How many calendars?<select name="count"><option value="one calendar">1</option><option value="two calendars">2</option><option value="three calendars">3</option><option value="four calendars">4</option><option value="five calendars">5</option></select></label>
+      <fieldset><legend>Who is it for?</legend><div class="choices">
+        <label><input type="radio" name="whom" value=", for me" checked><span>For me</span></label>
+        <label><input type="radio" name="whom" value=", as a gift"><span>It is a gift</span></label></div></fieldset>
+      <label>Anything I should know?<textarea name="note" maxlength="600" rows="3"></textarea></label>
+      <button class="button">Read it through</button>
+      <small>This is a preview. Nothing is sent, and nothing is saved.</small>
+    </form>
+    <div class="answer" hidden tabindex="-1"></div>
+  </div>
+</div>
+</main>
+
+<!-- ============ Asking for a letter ============ -->
+<main id="letter" class="view order" hidden>
+  <div>
+    <a class="back" href="#home">Back</a>
+    <h1 class="hand">Dear you,</h1>
+    <p>Tell me a little about yourself. I will read it, sit down with a pen, and write a letter that is meant for you and nobody else.</p>
+    <p>I write every letter myself. No templates, and no machine writes it for me.</p>
+    <p class="hand sign">Lea</p>
+    <p class="soft" id="letter-facts"></p>
+    <p class="soft">I am a friend with a pen, not a counsellor. If things feel too heavy right now, please talk to someone close to you or to a helpline in your country.</p>
+  </div>
+  <div>
+    <form data-order="letter" autocomplete="off">
+      <label>What should I call you?<input type="text" name="name" maxlength="40" required></label>
+      <fieldset><legend>How should it reach you?</legend><div class="choices">
+        <label><input type="radio" name="way" value="post" checked><span>By post, on paper</span></label>
+        <label><input type="radio" name="way" value="digital"><span>Digital, as a picture</span></label></div></fieldset>
+      <label>What do you like?<small>Colours, songs, food, places, small habits.</small><input type="text" name="likes" maxlength="160"></label>
+      <fieldset><legend>What should the letter do?</legend><div class="choices">
+        <label><input type="checkbox" name="wish" value="encourage me"><span>Encourage me</span></label>
+        <label><input type="checkbox" name="wish" value="calm me down"><span>Calm me down</span></label>
+        <label><input type="checkbox" name="wish" value="make me smile"><span>Make me smile</span></label>
+        <label><input type="checkbox" name="wish" value="surprise me"><span>Surprise me</span></label></div></fieldset>
+      <label>Anything you want me to know?<small>A few notes are enough. Share only what you are happy for me to read.</small><textarea name="note" maxlength="1200" rows="4"></textarea></label>
+      <button class="button">Read it through</button>
+      <small>This is a preview. Nothing is sent, and nothing is saved.</small>
+    </form>
+    <div class="answer" hidden tabindex="-1"></div>
+  </div>
+</main>
+
+<!-- One month, larger. Opens when a month is chosen -->
+<dialog id="viewer" aria-label="One month of the calendar">
+  <div class="bar"><span id="viewer-title" role="status"></span><button type="button" class="link" id="viewer-close">Close</button></div>
+  <div class="stage"><img id="viewer-image" alt=""></div>
+  <div class="bar"><button type="button" class="link" id="viewer-back">Previous month</button><button type="button" class="link" id="viewer-next">Next month</button></div>
+</dialog>
+
+<footer><p>Orders are not open yet. This page is a preview.</p></footer>
+
+<script src="gifts.js"></script>
+<script src="drawings.js"></script>
+<script src="pen.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

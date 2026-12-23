@@ -1,22 +1,26 @@
 # leaspacio
 
-A gift finder that starts with a letter. It is a plain website with no build step: open `index.html` in a browser to see it.
+A small website with two tabs: calendars and personal letters, and gift ideas.
+It is plain HTML, CSS and JavaScript. `app.py` shows the same page in Streamlit.
 
-| File | What it is |
+| File | What it does |
 | --- | --- |
-| `index.html` | The page and most of its words |
-| `style.css` | Colours, type and layout |
-| `script.js` | Gifts, notes, letter guides, the pen and the settings |
-| `handwriting.woff2` | The handwriting font |
-| `newsreader.woff2` | The serif font (SIL Open Font License, see `newsreader-license.txt`) |
-| `icon.svg` | The small picture in the browser tab |
+| `index.html` | The structure of the page and its words |
+| `style.css` | Colours, type and layout. The main values are at the top |
+| `script.js` | The tabs, the request forms and the gift search. Prices are at the top |
+| `pen.js` | The pen visitors can write with |
+| `gifts.js` | The gift ideas, one per line |
+| `drawings.js` | The line drawings |
+| `calendar/` | The twelve months and the picture on the main page |
+| `app.py` | Puts all of the above into one page for Streamlit |
 
-## Settings
+## Things to change first
 
-They are at the top of `script.js`:
+Open `script.js` and look for `SETTINGS`:
 
-- `AMAZON_TAGS`, `ETSY_PREFIX`, `GYG_PARTNER`: affiliate details. Empty means ordinary links that earn nothing.
-- `SHOW`: change `true` to `false` to hide a part that is not ready.
-- `SERVICE`: prices, charity, percentage and number of letters a week.
+- `CALENDAR.price`.
+- `LETTER.pricePost`, `LETTER.priceDigital` and `LETTER.charity`.
 
-The page loads nothing from other companies. What a visitor writes stays in their own browser.
+Requests are a preview. Nothing is sent or saved.
+
+The serif font is Newsreader, under the SIL Open Font License (`newsreader-license.txt`).

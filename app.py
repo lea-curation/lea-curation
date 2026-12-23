@@ -1,52 +1,59 @@
 """Shows the leaspacio website inside Streamlit.
 
-Keep this file next to index.html, style.css, script.js and the two .woff2 fonts.
-To change the page, edit those files. This one can stay as it is.
+Keep this file next to the website files listed in FILES.
+To change the site, edit those files. This one can stay as it is.
 """
 import base64
+import re
 from pathlib import Path
 
 import streamlit as st
 
 HERE = Path(__file__).parent
-FILES = ["index.html", "style.css", "script.js", "handwriting.woff2", "newsreader.woff2"]
+SCRIPTS = ["gifts.js", "drawings.js", "pen.js", "script.js"]
+FONTS = ["handwriting.woff2", "newsreader.woff2"]
+FILES = ["index.html", "style.css", *SCRIPTS, *FONTS]
+PICTURES = re.compile(r'src="(calendar/[^"]+\.webp)"')
 
 st.set_page_config(page_title="leaspacio", page_icon="✒️", layout="wide")
 
 
-def find_site():
-    """The files may sit beside app.py or in the folder from the zip."""
-    for folder in (HERE, HERE / "leaspacio-website"):
-        if all((folder / name).exists() for name in FILES):
-            return folder
-    return None
+def as_data(path, kind):
+    """Turn a file into text that can sit inside the page."""
+    return f"data:{kind};base64,{base64.b64encode(path.read_bytes()).decode()}"
 
 
-def build_page(folder):
-    """Put the styles, fonts and script into one page, because an embedded page cannot load files beside it."""
-    html, css, js = ((folder / name).read_text(encoding="utf-8") for name in FILES[:3])
-    for font in FILES[3:]:
-        data = base64.b64encode((folder / font).read_bytes()).decode()
-        css = css.replace(f"url({font})", f"url(data:font/woff2;base64,{data})")
-    # Links such as #for-you must stay inside the embedded page.
+def build_page():
+    """Put everything into one page, because an embedded page cannot load the files beside it."""
+    html = (HERE / "index.html").read_text(encoding="utf-8")
+    css = (HERE / "style.css").read_text(encoding="utf-8")
+    html = PICTURES.sub(lambda found: f'src="{as_data(HERE / found[1], "image/webp")}"', html)
+    for font in FONTS:
+        css = css.replace(f"url({font})", f"url({as_data(HERE / font, 'font/woff2')})")
+    html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', "")
+    html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
+
+    # Links such as #gifts must stay inside the embedded page.
     links = """<script>
 document.addEventListener('click', event => {
   const link = event.target.closest && event.target.closest('a[href^="#"]');
-  if (!link) return;
-  event.preventDefault();
-  const id = link.getAttribute('href');
-  if (location.hash === id) document.querySelector(id)?.scrollIntoView();
-  else location.hash = id;
+  if (link) { event.preventDefault(); location.hash = link.getAttribute('href'); }
 });
 </script>"""
-    html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', "")
-    html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
-    return html.replace('<script src="script.js"></script>', f"{links}<script>{js}</script>")
+    html = html.replace("</body>", links + "</body>")
+
+    for name in SCRIPTS:
+        code = (HERE / name).read_text(encoding="utf-8").replace("</script", "<\\/script")
+        html = html.replace(f'<script src="{name}"></script>', f"<script>{code}</script>")
+    return html
 
 
-site = find_site()
-if site is None:
-    st.error("Some website files are missing. Upload these next to app.py: " + ", ".join(FILES))
+missing = [name for name in FILES if not (HERE / name).exists()]
+if not missing:
+    pictures = PICTURES.findall((HERE / "index.html").read_text(encoding="utf-8"))
+    missing = [name for name in pictures if not (HERE / name).exists()]
+if missing:
+    st.error("Some website files are missing. Upload these next to app.py: " + ", ".join(missing))
     st.stop()
 
 # Let the page fill the whole window, also on a phone.
@@ -59,7 +66,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-page = build_page(site)
+page = build_page()
 if hasattr(st, "iframe"):
     st.iframe(page, height=900)
 else:  # older Streamlit versions
