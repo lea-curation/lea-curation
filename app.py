@@ -1,136 +1,68 @@
-import sqlite3
-from datetime import datetime, timezone
+"""Shows the leaspacio website inside Streamlit.
+
+Keep this file next to index.html, style.css, script.js and the two .woff2 fonts.
+To change the page, edit those files. This one can stay as it is.
+"""
+import base64
 from pathlib import Path
 
 import streamlit as st
 
-DB_PATH = Path(__file__).parent / "gifts.db"
-SQL_PATH = Path(__file__).parent / "gifts.sql"
+HERE = Path(__file__).parent
+FILES = ["index.html", "style.css", "script.js", "handwriting.woff2", "newsreader.woff2"]
 
-st.set_page_config(page_title="Lea Curation", page_icon="🎁", layout="centered")
-
-
-# ---------- Database ----------
-@st.cache_resource
-def get_connection():
-    """Open the database. Build it from gifts.sql the first time."""
-    con = sqlite3.connect(DB_PATH, check_same_thread=False)
-    has_gifts = con.execute(
-        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='gifts'"
-    ).fetchone()
-    if not has_gifts:
-        con.executescript(SQL_PATH.read_text())
-    con.execute(
-        """CREATE TABLE IF NOT EXISTS likes (
-               id INTEGER PRIMARY KEY,
-               gift_id INTEGER REFERENCES gifts(id),
-               recipient TEXT, occasion TEXT, budget REAL,
-               liked_at TEXT)"""
-    )
-    con.commit()
-    return con
+st.set_page_config(page_title="leaspacio", page_icon="✒️", layout="wide")
 
 
-def find_gifts(con, recipient, occasion, budget, vibes, limit=5):
-    """Score every gift under budget and return the best matches."""
-    rows = con.execute(
-        """SELECT g.id, g.name, c.name AS category, g.price_eur,
-                  g.best_for, g.occasion, g.vibe
-           FROM gifts g
-           JOIN categories c ON c.id = g.category_id
-           WHERE g.price_eur <= ?""",
-        (budget,),
-    ).fetchall()
-
-    results = []
-    for gift_id, name, category, price, best_for, gift_occasion, vibe in rows:
-        score, reasons = 0, []
-        if best_for == recipient:
-            score += 3
-            reasons.append(f"picked for a {recipient}")
-        elif best_for == "anyone":
-            score += 1
-        if gift_occasion == occasion:
-            score += 2
-            reasons.append(f"right for a {occasion.replace('_', ' ')}")
-        elif gift_occasion == "any":
-            score += 1
-        if vibe in vibes:
-            score += 2
-            reasons.append(f"has a {vibe} feel")
-        if score > 0:
-            reason = ", ".join(reasons) if reasons else "a safe choice for most people"
-            results.append(
-                {"id": gift_id, "name": name, "category": category,
-                 "price": price, "score": score, "reason": reason}
-            )
-
-    results.sort(key=lambda g: (-g["score"], g["price"]))
-    return results[:limit]
+def find_site():
+    """The files may sit beside app.py or in the folder from the zip."""
+    for folder in (HERE, HERE / "leaspacio-website"):
+        if all((folder / name).exists() for name in FILES):
+            return folder
+    return None
 
 
-def log_like(con, gift_id, recipient, occasion, budget):
-    con.execute(
-        "INSERT INTO likes (gift_id, recipient, occasion, budget, liked_at) VALUES (?,?,?,?,?)",
-        (gift_id, recipient, occasion, budget, datetime.now(timezone.utc).isoformat()),
-    )
-    con.commit()
+def build_page(folder):
+    """Put the styles, fonts and script into one page, because an embedded page cannot load files beside it."""
+    html, css, js = ((folder / name).read_text(encoding="utf-8") for name in FILES[:3])
+    for font in FILES[3:]:
+        data = base64.b64encode((folder / font).read_bytes()).decode()
+        css = css.replace(f"url({font})", f"url(data:font/woff2;base64,{data})")
+    # Links such as #for-you must stay inside the embedded page.
+    links = """<script>
+document.addEventListener('click', event => {
+  const link = event.target.closest && event.target.closest('a[href^="#"]');
+  if (!link) return;
+  event.preventDefault();
+  const id = link.getAttribute('href');
+  if (location.hash === id) document.querySelector(id)?.scrollIntoView();
+  else location.hash = id;
+});
+</script>"""
+    html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', "")
+    html = html.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
+    return html.replace('<script src="script.js"></script>', f"{links}<script>{js}</script>")
 
 
-# ---------- Page ----------
-con = get_connection()
+site = find_site()
+if site is None:
+    st.error("Some website files are missing. Upload these next to app.py: " + ", ".join(FILES))
+    st.stop()
 
+# Let the page fill the whole window, also on a phone.
 st.markdown(
-    """
-    <style>
-      .gift-card {border:1px solid #e6e2da; border-radius:14px; padding:16px 18px;
-                  margin-bottom:6px; background:#fbfaf7;}
-      .gift-name {font-size:1.1rem; font-weight:600; margin-bottom:2px;}
-      .gift-meta {color:#6b6b6b; font-size:0.9rem;}
-      .gift-reason {margin-top:6px;}
-    </style>
-    """,
+    """<style>
+    header[data-testid="stHeader"], [data-testid="stToolbar"], footer {display: none;}
+    iframe {position: fixed; inset: 0; width: 100vw !important; height: 100vh !important;
+            height: 100dvh !important; border: 0; z-index: 10; background: #fdfcf9;}
+    </style>""",
     unsafe_allow_html=True,
 )
 
-st.title("Lea Curation")
-st.write("Tell me who it's for. I'll pick a few gifts worth giving.")
+page = build_page(site)
+if hasattr(st, "iframe"):
+    st.iframe(page, height=900)
+else:  # older Streamlit versions
+    import streamlit.components.v1 as components
 
-with st.form("finder"):
-    col1, col2 = st.columns(2)
-    recipient = col1.selectbox("Who is it for?", ["friend", "partner", "parent", "colleague"])
-    occasion = col2.selectbox(
-        "What's the occasion?",
-        ["birthday", "thank_you", "housewarming", "holiday"],
-        format_func=lambda o: o.replace("_", " ").capitalize(),
-    )
-    budget = st.slider("Budget (€)", 10, 150, 50, step=5)
-    vibes = st.multiselect(
-        "What's their vibe?", ["cozy", "practical", "creative", "fun", "calm"],
-        default=["creative"],
-    )
-    submitted = st.form_submit_button("Find gifts")
-
-if submitted:
-    st.session_state["search"] = (recipient, occasion, budget, vibes)
-
-if "search" in st.session_state:
-    recipient, occasion, budget, vibes = st.session_state["search"]
-    gifts = find_gifts(con, recipient, occasion, budget, vibes)
-
-    if not gifts:
-        st.info("Nothing fits yet. Try a higher budget or another vibe.")
-    else:
-        st.subheader("My picks")
-        for g in gifts:
-            st.markdown(
-                f"""<div class="gift-card">
-                      <div class="gift-name">{g['name']}</div>
-                      <div class="gift-meta">{g['category']} · €{g['price']:.0f}</div>
-                      <div class="gift-reason">Why: {g['reason']}.</div>
-                    </div>""",
-                unsafe_allow_html=True,
-            )
-            if st.button("I like this", key=f"like_{g['id']}"):
-                log_like(con, g["id"], recipient, occasion, budget)
-                st.toast(f"Saved: {g['name']}")
+    components.html(page, height=900, scrolling=True)
