@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>leaspacio, written by hand</title>
+<meta name="description" content="Write a letter, find a small gift to put beside it. Letter guides, matched sets and gifts for friends, family and partners.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hs" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 0v5" stroke="#262624" stroke-width=".6"/></pattern>
+<pattern id="hg" width="3.400" height="3.400" patternUnits="userSpaceOnUse" patternTransform="rotate(-42)"><path d="M0 0h3.400v3.400H0z" fill="#fdfcf9"/><path d="M0 0v3.400" stroke="#013220" stroke-width="1.300"/></pattern></defs></svg>
+<header><span class="hand">leaspacio</span><nav class="ways" aria-label="Page"><a href="#for-you">For yourself</a><a href="#guides">What to write</a><a href="#sets">Sets</a><a href="#dates">Dates</a></nav></header>
+<main id="home">
+<div id="spread">
+<section id="letter" aria-label="Your letter">
+<div id="ruled"><h1 class="hand"><span class="wet">Dear <select id="who" aria-label="Who is it for"></select>,</span><span class="wet"><select id="occ" aria-label="Occasion"></select>.</span></h1>
+<textarea id="msg" class="hand wet" aria-label="Your note" spellcheck="false"></textarea>
+<div id="own"><canvas id="ownc" role="img" aria-label="Blank lines to write on with the pen"></canvas>
+<svg id="pen" viewBox="0 0 34 320" aria-hidden="true"><g stroke="#262624" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 320L8 290q-2-10 2-18h14q4 8 2 18z" fill="#fff"/><path d="M17 317v-25" fill="none"/><circle cx="17" cy="290" r="2" fill="#262624"/><path d="M9 272l-1-40h18l-1 40q-8 3-16 0z" fill="#013220"/><path d="M6 226h22v7H6z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="url(#hg)"/><path d="M4 138h26v5H4z" fill="#fff"/></g></svg></div>
+</div>
+<div class="under penbar"><span id="penhint">Drag the pen to sign it, or add your own lines.</span><button type="button" class="t" id="undo" hidden>Undo</button><button type="button" class="t" id="clear" hidden>Clear the ink</button><button type="button" class="t" id="allhand" aria-pressed="false">Write it all by hand</button></div>
+<div class="under"><span id="wordhint">Change an underlined word, or write over the note.</span><button type="button" class="t" id="again">Suggest another note</button><a class="t back" href="#keep">Finish the letter</a></div>
+</section>
+<section id="right" aria-label="The gift">
+<p id="want">Together with a gift up to <select id="max" aria-label="Budget"></select> that feels <select id="mood" aria-label="Mood"></select></p>
+<div id="gift" aria-live="polite"></div>
+</section>
+</div>
+<section class="wide" id="why"><p class="hand">Everything goes around fast. Writing keeps us grounded.</p><div><p>A message on a screen is read and scrolled away. A note on paper is kept in a drawer and found again.</p><p>So take what you wrote above, pick up a pen, and copy it out slowly. The gift goes beside it.</p></div></section>
+<section class="wide" id="self"><p class="hand">And one letter for you.</p><div><p>Some letters should go to yourself. Tell me what you like and how you are, and I will write one to you, by hand. With a gift, or just the letter. You choose whether it comes by post or as a picture.</p><p id="selfc" class="soft" style="margin-top:12px"></p><div class="row"><a class="btn" href="#for-you">Ask for a letter</a></div></div></section>
+<section class="wide" id="others"><h2>Other gifts to put beside it</h2><ul id="rows"></ul></section>
+<section class="wide" id="sets"><h2>Everything for one good letter</h2><p class="lead">A gift, a pen and paper, chosen to go together.</p><div id="setl"></div></section>
+<section class="wide" id="guides"><h2>When the words are hard to find</h2><ul id="guidel"></ul></section>
+<section class="wide" id="dates"><h2>The days you do not want to miss</h2><p class="lead">Add a name and a day. You will see when to sit down and write, two weeks before.</p>
+<div class="two"><div><form id="df"><label for="dn">Name<input id="dn" maxlength="40" autocomplete="off" required></label><label for="dd">Day<input id="dd" type="date" required></label><button class="btn">Add</button></form><ul id="dl"></ul></div>
+<div class="mail"><p class="soft">The reminder email. This is a preview, and email is not switched on yet.</p><hr><p><b>Two weeks until <span id="mn"></span></b></p><p class="hand">Time to find a pen.</p><p>There are two weeks left, which is enough for a letter written slowly and a gift that arrives in time.</p><p style="margin-top:12px"><u>Start the letter</u></p><hr><p class="soft">You asked for this one reminder. Stop it at any time with one click.</p></div></div></section>
+<section class="wide" id="abc"><div class="hand" id="up" aria-hidden="true"></div><div class="hand" id="lo" aria-hidden="true"></div><p>Every handwritten word here comes from one real alphabet, written with a pen in a notebook and redrawn stroke by stroke.</p></section>
+</main>
+<article class="art" id="guide" hidden></article>
+<section id="youv" hidden><div class="say"><a class="back" href="#self">Back</a><h1 class="hand">Dear you,</h1><p style="font-size:21px;line-height:1.5">You remember everyone else. This one is for you.</p><p>Tell me a little about yourself. I will read it, sit down with a pen, and write a letter that is meant for you and nobody else.</p><p>I write every letter myself. No templates, and no machine writes it for me.</p><p class="hand">Lea</p><p id="svc" class="soft"></p><p class="soft">I am a friend with a pen, not a counsellor. If things feel too heavy right now, please talk to someone close to you or to a helpline in your country.</p></div>
+<div><form id="yf" autocomplete="off">
+<div><label class="q" for="yn">What should I call you?</label><input type="text" id="yn" maxlength="40" required></div>
+<fieldset><legend>What would you like?</legend><div class="pick"><label><input type="radio" name="kind" id="k1" value="letter" checked><span>Just a letter</span></label><label><input type="radio" name="kind" id="k2" value="gift"><span>A letter and a gift</span></label></div></fieldset>
+<fieldset><legend>How should it reach you?</legend><div class="pick"><label><input type="radio" name="way" id="d1" value="post" checked><span>By post, on paper</span></label><label><input type="radio" name="way" id="d2" value="digital"><span>Digital, as a picture</span></label></div><small id="ydn" aria-live="polite"></small></fieldset>
+<div id="yg" hidden><label class="q" for="ygift">Which gift?</label><select id="ygift"></select><small id="ygn"></small></div>
+<div><label class="q" for="yl">What do you like?</label><small>Colours, songs, food, places, small habits.</small><input type="text" id="yl" maxlength="160"></div>
+<fieldset><legend>What should the letter do?</legend><div class="pick" id="yw"></div></fieldset>
+<div><label class="q" for="yt">Anything you want me to know?</label><small>A few notes are enough. Share only what you are happy for me to read.</small><textarea id="yt" maxlength="1200"></textarea></div>
+<div><button class="btn">Read it through</button><small>This is a preview. Nothing is sent, and nothing is saved.</small></div></form>
+<div id="yr" hidden tabindex="-1"><p>This is how your request would reach me.</p><div class="page"><p class="hand" id="ym"></p></div><ul id="ysum"></ul><p class="soft" style="margin-top:12px">Requests are not open yet, so there is nothing to pay and this stays on your screen.</p></div></div></section>
+<section id="keepv" hidden><div><a class="back" href="#letter">Back to your letter</a><h1 class="hand">Now, by hand</h1><p>Your letter is ready. Keep it as it is, or choose the tracing page: print it, take your pen and go over the pale words slowly. By the last line it is your own letter.</p>
+<div class="row" role="group" aria-label="Page style"><button type="button" class="btn" data-ink="1">In ink</button><button type="button" class="btn" data-ink="0">For tracing</button></div>
+<div class="row"><button type="button" class="btn q" id="save" hidden>Save as a picture</button><button type="button" class="btn q" id="print" hidden>Print</button><button type="button" class="btn q" id="copy">Copy the words</button></div><p id="said" role="status" class="soft" style="margin-top:12px"></p></div><canvas id="sheet" width="1240" height="1754" role="img"></canvas></section>
+<footer><p id="disc"></p><p>Prices are a rough guide, not shop prices. Check the price, seller and delivery date in the shop before you buy.</p><label for="shop">Amazon shop to open<select id="shop"></select></label></footer>
+<script src="script.js"></script></body></html>
