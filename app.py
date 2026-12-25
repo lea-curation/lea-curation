@@ -13,7 +13,7 @@ HERE = Path(__file__).parent
 SCRIPTS = ["gifts.js", "drawings.js", "pen.js", "script.js"]
 FONTS = ["handwriting.woff2", "newsreader.woff2"]
 FILES = ["index.html", "style.css", *SCRIPTS, *FONTS]
-PICTURES = re.compile(r'src="(calendar/[^"]+\.webp)"')
+PICTURES = re.compile(r'src="(calendar/[^"]+\.(?:webp|jpg))"')
 
 st.set_page_config(page_title="leaspacio", page_icon="✒️", layout="wide")
 
@@ -33,7 +33,8 @@ def build_page():
     """Put everything into one page, because an embedded page cannot load the files beside it."""
     html = (HERE / "index.html").read_text(encoding="utf-8")
     css = (HERE / "style.css").read_text(encoding="utf-8")
-    html = PICTURES.sub(lambda found: f'src="{as_data(find_picture(found[1]), "image/webp")}"', html)
+    kinds = {".webp": "image/webp", ".jpg": "image/jpeg"}
+    html = PICTURES.sub(lambda found: f'src="{as_data(find_picture(found[1]), kinds[Path(found[1]).suffix])}"', html)
     for font in FONTS:
         css = css.replace(f"url({font})", f"url({as_data(HERE / font, 'font/woff2')})")
     html = html.replace('<link rel="icon" href="icon.svg" type="image/svg+xml">', "")

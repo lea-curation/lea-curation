@@ -18,7 +18,8 @@ It is plain HTML, CSS and JavaScript. `app.py` shows the same page in Streamlit.
 
 Open `script.js` and look for `SETTINGS`:
 
-- `CALENDAR.price`.
+- `CAUSES`: the charities and their donation pages. Remove `example: true` when the choice is final.
+- `NEWS_FORM`: the online form that takes the screenshot and then opens the download. Never put the download itself in this public folder.
 - `LETTER.pricePost`, `LETTER.priceDigital` and `LETTER.charity`.
 
 Requests are a preview. Nothing is sent or saved.

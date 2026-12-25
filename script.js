@@ -1,8 +1,5 @@
 /* ============ SETTINGS ============
    Fill these in when they are decided. An empty value shows as "to come" on the page. */
-const CALENDAR = {
-  price: '',            // for example '€28'
-};
 const LETTER = {
   pricePost: '',        // full price with tax and postage, for example '€25'
   priceDigital: '',
@@ -10,6 +7,18 @@ const LETTER = {
   charity: '',          // full name of the charity
   perWeek: 5,           // how many letters Lea writes in a week
 };
+
+// Where visitors can give. One line for each charity: its name, what it does, and its own donation page.
+// While "example" is true the page says that the choice is not final.
+const CAUSES = [
+  { name: 'SOS-Kinderdörfer weltweit', about: 'Homes and families for children who have lost theirs.', link: 'https://www.sos-kinderdoerfer.de/en/take-action/donate', example: true },
+  { name: 'nph Kinderhilfe Lateinamerika', about: 'Education and protection for children in Latin America and Haiti. The page is in German.', link: 'https://www.nph-kinderhilfe.org/de/zahlung/allgemeine-spende', example: true },
+];
+
+// Address of the online form that takes the screenshot and then opens the download, starting with https://
+// While it is empty, the page shows a preview of the form that sends nothing.
+// Never put the address of the download itself in here: everyone can read this file.
+const NEWS_FORM = '';
 
 const $ = id => document.getElementById(id);
 
@@ -29,8 +38,7 @@ function openView() {
 addEventListener('hashchange', openView);
 
 /* ============ PRICES ============ */
-const calendarPrice = CALENDAR.price || 'Price to come.';
-$('calendar-price').textContent = $('calendar-price-2').textContent = calendarPrice;
+$('calendar-price').textContent = 'Yours when you give something to a good cause.';
 const charity = LETTER.charity || 'charity';
 const letterPrices = [LETTER.pricePost && `${LETTER.pricePost} by post`, LETTER.priceDigital && `${LETTER.priceDigital} digital`].filter(Boolean).join(', ');
 $('letter-price').textContent = `${letterPrices ? letterPrices + '.' : 'Price to come.'} I give ${LETTER.donate}% of it to ${charity}.`;
@@ -46,7 +54,6 @@ function showMonth(n) {
   const image = months[month].firstElementChild;
   picture.src = image.src;
   picture.alt = image.alt;
-  picture.classList.remove('close-up');
   $('viewer-title').textContent = `${image.alt.split(':')[0]}, page ${month + 1} of ${months.length}`;
 }
 months.forEach((button, n) => button.addEventListener('click', () => { showMonth(n); viewer.showModal(); }));
@@ -58,35 +65,57 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showMonth(month - 1);
   if (event.key === 'ArrowRight') showMonth(month + 1);
 });
-// A click on the picture brings it closer, another one moves it back
-picture.addEventListener('click', () => picture.classList.toggle('close-up'));
-// A swipe turns the page, unless the picture is up close and being moved around
+// A swipe turns the page
 let swipe = null;
 picture.addEventListener('touchstart', event => { swipe = event.touches.length === 1 ? event.touches[0] : null; }, { passive: true });
 picture.addEventListener('touchend', event => {
-  if (!swipe || picture.classList.contains('close-up')) return;
+  if (!swipe) return;
   const across = event.changedTouches[0].clientX - swipe.clientX, down = event.changedTouches[0].clientY - swipe.clientY;
   if (Math.abs(across) > 50 && Math.abs(across) > Math.abs(down) * 1.5) showMonth(month + (across < 0 ? 1 : -1));
 });
-$('to-form').addEventListener('click', () => $('calendar-order').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 
-/* ============ ASKING FOR A CALENDAR OR A LETTER ============
+/* ============ PLACES TO GIVE ============
+   Only links. Nothing from the charities loads before the visitor chooses to go there. */
+for (const cause of CAUSES) {
+  const item = document.createElement('li'), link = document.createElement('a'), about = document.createElement('p');
+  link.href = cause.link;
+  link.target = '_blank';             // a new tab, so the calendar stays open
+  link.rel = 'noopener';
+  link.textContent = cause.name;
+  about.textContent = cause.about;
+  item.append(link, about);
+  if (cause.example) {
+    const mark = document.createElement('p');
+    mark.className = 'soft';
+    mark.textContent = 'An example. The final choice is still to come.';
+    item.append(mark);
+  }
+  $('causes').append(item);
+}
+
+if (NEWS_FORM.startsWith('https://')) {
+  $('news-link').href = NEWS_FORM;
+  $('news-link').hidden = false;
+  $('news').hidden = true;
+}
+$('proof').addEventListener('change', () => {
+  const file = $('proof').files[0];
+  $('proof-name').textContent = file ? `Chosen: ${file.name}` : '';
+});
+
+/* ============ ASKING FOR A LETTER, AND TELLING LEA ABOUT A DONATION ============
    Preview only: the request is shown back as a letter. Sending is not connected yet. */
 const sentence = text => /[.!?]$/.test(text) ? text : text + '.';
 const listOf = words => words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' + words.at(-1) : words[0];
 
 function requestText(kind, data) {
   const get = name => (data.get(name) || '').trim();
+  if (kind === 'news') return ['Dear Lea,', 'I gave something.', sentence(get('note')), `Yours, ${get('name')}`].join('\n');
   const lines = ['Dear Lea,'];
-  if (kind === 'calendar') {
-    lines.push(`I would like ${get('count')}${data.get('whom')}.`);
-  } else {
-    lines.push(`Please call me ${sentence(get('name'))}`, get('way') === 'post' ? 'Please send my letter by post.' : 'Please send my letter as a picture.');
-    if (get('likes')) lines.push(`I like ${sentence(get('likes'))}`);
-    if (data.getAll('wish').length) lines.push(`Please ${listOf(data.getAll('wish'))}.`);
-  }
+  lines.push(`Please call me ${sentence(get('name'))}`, get('way') === 'post' ? 'Please send my letter by post.' : 'Please send my letter as a picture.');
+  if (get('likes')) lines.push(`I like ${sentence(get('likes'))}`);
+  if (data.getAll('wish').length) lines.push(`Please ${listOf(data.getAll('wish'))}.`);
   if (get('note')) lines.push(sentence(get('note')));
-  if (kind === 'calendar') lines.push(`Yours, ${get('name')}`);
   return lines.join('\n');
 }
 
@@ -96,11 +125,13 @@ for (const form of document.querySelectorAll('form')) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const intro = document.createElement('p'), letter = document.createElement('p'), end = document.createElement('p');
-    intro.textContent = 'This is how your request would reach me.';
+    intro.textContent = `This is how your ${form.dataset.order === 'news' ? 'note' : 'request'} would reach me${form.dataset.order === 'news' ? ', together with your picture' : ''}.`;
     letter.className = 'hand';
     letter.textContent = requestText(form.dataset.order, new FormData(form));
     end.className = 'soft';
-    end.textContent = 'Orders are not open yet, so there is nothing to pay and this stays on your screen.';
+    end.textContent = form.dataset.order === 'news'
+      ? 'Thank you. The download will open here once the page is ready. For now everything stays on your screen, your picture too.'
+      : 'Letters are not open yet, so there is nothing to pay and this stays on your screen.';
     answer.replaceChildren(intro, letter, end);
     answer.hidden = false;
     answer.focus({ preventScroll: true });

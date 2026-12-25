@@ -39,7 +39,7 @@
     <article>
       <a class="picture" href="#calendar" aria-label="See the 2027 calendar"><img src="calendar/cover.webp" width="1100" height="810" alt="Three pages of the calendar, with February and its red bookshelf on top"></a>
       <h2>The 2027 calendar</h2>
-      <p>Twelve months, each with its own photograph.</p>
+      <p>Twelve months for your phone and as PDFs, each with its own photograph.</p>
       <p class="price" id="calendar-price"></p>
       <a class="button" href="#calendar">See the calendar</a>
     </article>
@@ -84,56 +84,78 @@
   <p id="credit" class="soft"></p>
 </main>
 
-<!-- ============ The calendar: all twelve months, then the request form ============ -->
+<!-- ============ The calendar: give, tell Lea, download; then all twelve months ============ -->
 <main id="calendar" class="view" hidden>
   <div class="intro">
     <a class="back" href="#home">Back</a>
     <h1 class="hand">The calendar</h1>
-    <p>Twelve months of 2027, each with its own photograph. Choose a month to see it larger.</p>
-    <button type="button" class="button" id="to-form">Ask for a calendar</button>
+  </div>
+  <!-- The phone picture on the left, the three steps on the right -->
+  <div id="gift">
+    <div class="phone"><img id="phone-picture" src="calendar/phone-02-february.jpg" width="520" height="1127" alt="February 2027 for a phone: space for the clock, the red bookcase, and the dates below"></div>
+    <div>
+      <h2>All twelve months, for a little kindness</h2>
+      <p>Pictures for your phone, with space for the clock, and the pages as PDFs. You cannot buy the calendar from me. Give something to children who need it, tell me about it, and it is yours.</p>
+      <ol id="steps">
+        <li>
+          <h3>Give what you can</h3>
+          <p>Any amount is a good amount. Each link opens the charity's own page, and your money goes straight to them.</p>
+          <ul id="causes"></ul>
+          <p class="soft">The charities are not partners of leaspacio, and I receive nothing.</p>
+        </li>
+        <li>
+          <h3>Come back and tell me</h3>
+          <p>Your comments keep me going. I am also working on my own stationery, and I might have a little something for those who share their news.</p>
+          <!-- With NEWS_FORM set in script.js, this button takes the place of the form below -->
+          <a class="button" id="news-link" target="_blank" rel="noopener" hidden>Tell me about it</a>
+          <form data-order="news" id="news">
+            <label>What is your name?<input type="text" name="name" maxlength="40" autocomplete="given-name" required></label>
+            <label>A few words for me<textarea name="note" maxlength="600" rows="3" required></textarea></label>
+            <div class="upload">
+              <label for="proof">A screenshot of your donation</label>
+              <small>Please cover your address, your bank details and anything else you would rather keep to yourself.</small>
+              <input type="file" id="proof" name="proof" accept="image/*" required><span class="upload-button" aria-hidden="true">Choose a picture</span>
+              <p id="proof-name" class="soft" role="status"></p>
+            </div>
+            <label>Your email, if you would like to hear about the stationery<input type="email" name="email" maxlength="120" autocomplete="email"></label>
+            <button class="button">Show Lea</button>
+            <small>This is a preview. Nothing is sent, and nothing is saved.</small>
+          </form>
+          <div class="answer" hidden tabindex="-1"></div>
+        </li>
+        <li>
+          <h3>Take the calendar home</h3>
+          <p>The download opens as soon as you have told me: one package with all twelve months, for your phone and as PDFs.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+  <div class="intro">
+    <h2 class="hand">The twelve photographs</h2>
+    <p>A small look at every month. Choose one to see it closer.</p>
   </div>
   <div id="months">
     <div class="row">
-      <button type="button"><img src="calendar/01-january.webp" width="1529" height="1020" loading="lazy" alt="January 2027: an aeroplane wing above the clouds at first light"></button>
-      <button type="button"><img src="calendar/02-february.webp" width="1529" height="1020" loading="lazy" alt="February 2027: a wooden bookcase with red shelves"></button>
-      <button type="button"><img src="calendar/03-march.webp" width="1529" height="1020" loading="lazy" alt="March 2027: a small coffee bar with hanging lamps"></button>
+      <button type="button"><img src="calendar/01-january.webp" width="800" height="534" loading="lazy" alt="January 2027: an aeroplane wing above the clouds at first light"></button>
+      <button type="button"><img src="calendar/02-february.webp" width="800" height="534" loading="lazy" alt="February 2027: a wooden bookcase with red shelves"></button>
+      <button type="button"><img src="calendar/03-march.webp" width="800" height="534" loading="lazy" alt="March 2027: a small coffee bar with hanging lamps"></button>
     </div>
     <div class="row">
-      <button type="button"><img src="calendar/04-april.webp" width="1529" height="1020" loading="lazy" alt="April 2027: white cherry blossom against a blue sky"></button>
-      <button type="button" class="tall"><img src="calendar/05-may.webp" width="1020" height="1529" loading="lazy" alt="May 2027: colourful houses and boats along a harbour"></button>
-      <button type="button"><img src="calendar/06-june.webp" width="1529" height="1020" loading="lazy" alt="June 2027: a tall clock tower under a blue sky"></button>
+      <button type="button"><img src="calendar/04-april.webp" width="800" height="534" loading="lazy" alt="April 2027: white cherry blossom against a blue sky"></button>
+      <button type="button" class="tall"><img src="calendar/05-may.webp" width="534" height="800" loading="lazy" alt="May 2027: colourful houses and boats along a harbour"></button>
+      <button type="button"><img src="calendar/06-june.webp" width="800" height="534" loading="lazy" alt="June 2027: a tall clock tower under a blue sky"></button>
     </div>
     <div class="row">
-      <button type="button"><img src="calendar/07-july.webp" width="1529" height="1020" loading="lazy" alt="July 2027: an acacia tree at sunset"></button>
-      <button type="button"><img src="calendar/08-august.webp" width="1529" height="1020" loading="lazy" alt="August 2027: a seagull over the waves"></button>
-      <button type="button" class="tall"><img src="calendar/09-september.webp" width="1020" height="1529" loading="lazy" alt="September 2027: zebras grazing under tall trees"></button>
+      <button type="button"><img src="calendar/07-july.webp" width="800" height="534" loading="lazy" alt="July 2027: an acacia tree at sunset"></button>
+      <button type="button"><img src="calendar/08-august.webp" width="800" height="534" loading="lazy" alt="August 2027: a seagull over the waves"></button>
+      <button type="button" class="tall"><img src="calendar/09-september.webp" width="534" height="800" loading="lazy" alt="September 2027: zebras grazing under tall trees"></button>
     </div>
     <div class="row">
-      <button type="button"><img src="calendar/10-october.webp" width="1529" height="1020" loading="lazy" alt="October 2027: city towers in evening light"></button>
-      <button type="button"><img src="calendar/11-november.webp" width="1529" height="1020" loading="lazy" alt="November 2027: a cup of coffee beside two magazines"></button>
-      <button type="button"><img src="calendar/12-december.webp" width="1529" height="1020" loading="lazy" alt="December 2027: a street food stall with a striped roof"></button>
+      <button type="button"><img src="calendar/10-october.webp" width="800" height="534" loading="lazy" alt="October 2027: city towers in evening light"></button>
+      <button type="button"><img src="calendar/11-november.webp" width="800" height="534" loading="lazy" alt="November 2027: a cup of coffee beside two magazines"></button>
+      <button type="button"><img src="calendar/12-december.webp" width="800" height="534" loading="lazy" alt="December 2027: a street food stall with a striped roof"></button>
     </div>
   </div>
-  <div class="order" id="calendar-order">
-  <div>
-    <h2 class="hand">One for your year</h2>
-    <p class="price" id="calendar-price-2"></p>
-    <p class="todo-line">Still to come: the price, the size, and whether it is printed or digital.</p>
-  </div>
-  <div>
-    <form data-order="calendar" autocomplete="off">
-      <label>What is your name?<input type="text" name="name" maxlength="40" required></label>
-      <label>How many calendars?<select name="count"><option value="one calendar">1</option><option value="two calendars">2</option><option value="three calendars">3</option><option value="four calendars">4</option><option value="five calendars">5</option></select></label>
-      <fieldset><legend>Who is it for?</legend><div class="choices">
-        <label><input type="radio" name="whom" value=", for me" checked><span>For me</span></label>
-        <label><input type="radio" name="whom" value=", as a gift"><span>It is a gift</span></label></div></fieldset>
-      <label>Anything I should know?<textarea name="note" maxlength="600" rows="3"></textarea></label>
-      <button class="button">Read it through</button>
-      <small>This is a preview. Nothing is sent, and nothing is saved.</small>
-    </form>
-    <div class="answer" hidden tabindex="-1"></div>
-  </div>
-</div>
 </main>
 
 <!-- ============ Asking for a letter ============ -->
@@ -174,7 +196,7 @@
   <div class="bar"><button type="button" class="link" id="viewer-back">Previous month</button><button type="button" class="link" id="viewer-next">Next month</button></div>
 </dialog>
 
-<footer><p>Orders are not open yet. This page is a preview.</p></footer>
+<footer><p>Letters are not open yet. This page is a preview.</p></footer>
 
 <script src="gifts.js"></script>
 <script src="drawings.js"></script>
