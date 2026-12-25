@@ -24,13 +24,13 @@ const $ = id => document.getElementById(id);
 
 /* ============ TABS ============
    The part after # in the address says which view is open. */
-const VIEWS = ['home', 'gifts', 'calendar', 'letter'];
+const VIEWS = ['home', 'gifts', 'about', 'calendar', 'letter'];
 function openView() {
   if ($('viewer').open) $('viewer').close();
   const name = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
   for (const view of VIEWS) $(view).hidden = view !== name;
   for (const link of document.querySelectorAll('nav a')) {
-    const active = link.hash === (name === 'gifts' ? '#gifts' : '#home');
+    const active = link.hash === (['gifts', 'about'].includes(name) ? '#' + name : '#home');
     active ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current');
   }
   scrollTo(0, 0);

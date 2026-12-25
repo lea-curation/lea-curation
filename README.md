@@ -1,7 +1,8 @@
 # leaspacio
 
-A small website with two tabs: calendars and personal letters, and gift ideas.
-It is plain HTML, CSS and JavaScript. `app.py` shows the same page in Streamlit.
+Letters written by hand, a calendar that does some good, and gift ideas. By Lea.
+
+The site is plain HTML, CSS and JavaScript. `app.py` shows the same page in Streamlit.
 
 | File | What it does |
 | --- | --- |
@@ -12,6 +13,7 @@ It is plain HTML, CSS and JavaScript. `app.py` shows the same page in Streamlit.
 | `gifts.js` | The gift ideas, one per line |
 | `drawings.js` | The line drawings |
 | `calendar/` | The twelve months and the picture on the main page |
+| `share.png` | The picture for sharing the link, for when the site has its own web address |
 | `app.py` | Puts all of the above into one page for Streamlit |
 
 ## Things to change first

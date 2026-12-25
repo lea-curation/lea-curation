@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>leaspacio</title>
-<meta name="description" content="Calendars and personal letters by Lea, and a quiet place to find a gift idea.">
+<meta name="description" content="Letters written by hand, a calendar that does some good, and a quiet place to find a gift idea.">
+<!-- The picture and words shown when someone shares the link. They need the site's own web address in front of share.png,
+     and they do not work on Streamlit, which takes its own picture of the app once a day. -->
+<meta property="og:title" content="leaspacio">
+<meta property="og:description" content="Take your time. Write it by hand.">
+<meta property="og:image" content="share.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -21,6 +27,7 @@
   <nav aria-label="Main">
     <a href="#home">Calendars and letters</a>
     <a href="#gifts">Gift ideas</a>
+    <a href="#about">About</a>
   </nav>
 </header>
 
@@ -187,6 +194,32 @@
     </form>
     <div class="answer" hidden tabindex="-1"></div>
   </div>
+</main>
+
+<!-- ============ About ============ -->
+<main id="about" class="view" hidden>
+  <h1 class="hand">Hello, I am Lea.</h1>
+  <div id="story">
+    <p class="lead">Everything goes around fast. leaspacio is my way of staying grounded, with paper, a pen and a little time.</p>
+    <p>I like documenting things a little too much. I journal every day. It helps me look back and reflect, grow, let go of things a little more easily, and sleep better. I am learning to look forward to things, and to appreciate more.</p>
+    <p>I believe that analogue still works, and that it is important to put love and feelings into writing. You can write to someone you love. You can also write to yourself.</p>
+  </div>
+  <section id="name">
+    <p class="hand">Lea, espacio, leaspacio.</p>
+    <p>leaspacio is my own name and espacio, the Spanish word for space, put together. I want this to be a safe space where everyone can create, speak, connect and reflect. It starts with sharing and writing, and it will keep growing.</p>
+  </section>
+  <h2>What you will find here</h2>
+  <ul id="found">
+    <li><h3><a href="#letter">Letters</a></h3><p>You tell me a little about yourself. I sit down with a pen and write to you, and only to you.</p></li>
+    <li><h3><a href="#calendar">The 2027 calendar</a></h3><p>Twelve months with a photograph each. You cannot buy it. Give something to children who need it, tell me about it, and it is yours.</p></li>
+    <li><h3><a href="#gifts">Gift ideas</a></h3><p>For the days when you want to give something and do not know what.</p></li>
+    <li><h3>My handwriting</h3><p>I wrote an alphabet with a pen in a notebook. The handwritten words on these pages are made from it.</p></li>
+  </ul>
+  <section id="next">
+    <p class="hand">Soon there will be notebooks and journals, too.</p>
+    <p>I am working on my own stationery, for writing to the people you love and to yourself. Until then, your comments keep me going. Thank you for every one of them.</p>
+    <p class="hand sign">Lea</p>
+  </section>
 </main>
 
 <!-- One month, larger. Opens when a month is chosen -->
