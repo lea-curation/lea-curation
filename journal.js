@@ -36,8 +36,7 @@ const ENTRIES = [
   {
     address: 'back-to-the-fundamentals',
     title: 'Back to the fundamentals',
-    date: '',
-    draft: true,
+    date: '28 December 2026',
     text: `
 I like documenting things a little too much. I’ve been journaling every day for years.
 
