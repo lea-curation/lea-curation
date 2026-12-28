@@ -29,6 +29,7 @@
   <nav aria-label="Main">
     <a href="#home">Calendars and letters</a>
     <a href="#gifts">Gift ideas</a>
+    <a href="#journal" data-journal hidden>Journal</a>
     <a href="#about">About</a>
   </nav>
 </header>
@@ -37,9 +38,9 @@
 <main id="home" class="view">
   <section id="paper">
     <h1 class="hand">Take your time.<br>Write it by hand.</h1>
-    <div id="lines">
-      <canvas id="ink" role="img" aria-label="Try it yourself: ruled lines to write on with the pen"></canvas>
-      <svg id="pen" viewBox="0 0 34 320" aria-hidden="true"><g stroke="#262624" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 320L8 290q-2-10 2-18h14q4 8 2 18z" fill="#fff"/><path d="M17 317v-25" fill="none"/><circle cx="17" cy="290" r="2" fill="#262624"/><path d="M9 272l-1-40h18l-1 40q-8 3-16 0z" fill="#013220"/><path d="M6 226h22v7H6z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="url(#hg)"/><path d="M4 138h26v5H4z" fill="#fff"/></g></svg>
+    <div id="lines" class="lines">
+      <canvas role="img" aria-label="Try it yourself: ruled lines to write on with the pen"></canvas>
+      <svg class="pen" viewBox="0 0 34 320" aria-hidden="true"><g stroke="#262624" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"><path d="M17 320L8 290q-2-10 2-18h14q4 8 2 18z" fill="#fff"/><path d="M17 317v-25" fill="none"/><circle cx="17" cy="290" r="2" fill="#262624"/><path d="M9 272l-1-40h18l-1 40q-8 3-16 0z" fill="#013220"/><path d="M6 226h22v7H6z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="#fff"/><path d="M5 226Q2 120 6 20 7 4 17 4t11 16q4 100 1 206z" fill="url(#hg)"/><path d="M4 138h26v5H4z" fill="#fff"/></g></svg>
     </div>
     <p class="hint"><span>Write to someone you love. That can be you, too.</span> <button type="button" id="clear" class="link" hidden>New sheet</button></p>
   </section>
@@ -66,6 +67,13 @@
       <p class="price" id="letter-price"></p>
       <a class="button" href="#letter">Ask for a letter</a>
     </article>
+  </section>
+
+  <!-- This week’s question. The questions are in journal.js, and script.js puts the right one in -->
+  <section class="weekly">
+    <p class="soft">A question for this week</p>
+    <p class="hand" data-question></p>
+    <a class="button" href="#question">Write about it</a>
   </section>
 
   <section id="belief"><p class="hand">Everything goes around fast. Writing keeps us grounded.</p></section>
@@ -204,6 +212,34 @@
   </div>
 </main>
 
+<!-- ============ The journal. Its entries are in journal.js ============ -->
+<main id="journal" class="view" hidden>
+  <h1 class="hand">Journal</h1>
+  <article id="entry"></article>
+  <nav id="entries" aria-label="More entries"></nav>
+  <section class="weekly">
+    <p class="soft">Now you. A question for this week</p>
+    <p class="hand" data-question></p>
+    <a class="button" href="#question">Write about it</a>
+  </section>
+</main>
+
+<!-- ============ This week’s question, with the pen ============ -->
+<main id="question" class="view" hidden>
+  <div class="intro">
+    <a class="back" href="#home">Back</a>
+    <p class="soft">A question for this week</p>
+    <h1 class="hand" data-question></h1>
+  </div>
+  <!-- pen.js puts the pen on these lines -->
+  <div id="sheet" class="lines"><canvas role="img" aria-label="Ruled lines to write your answer on with the pen"></canvas></div>
+  <div class="under">
+    <p id="sheet-buttons" hidden><button type="button" class="button" id="keep">Save as a picture</button> <button type="button" class="link" id="new-sheet">New sheet</button></p>
+    <p>Take your time. What you write stays on your screen, and nobody else can see it. It’s gone when you close the page, unless you save it.</p>
+    <p class="soft">Need more space? Your own notebook is even better. A new question comes every Monday.</p>
+  </div>
+</main>
+
 <!-- ============ About ============ -->
 <main id="about" class="view" hidden>
   <h1 class="hand">Back to the fundamentals.</h1>
@@ -225,6 +261,8 @@
     <li><h3><a href="#letter">Warmth letters</a></h3><p>Written for you and nobody else. By post, or as a picture.</p></li>
     <li><h3><a href="#calendar">The 2027 calendar</a></h3><p>I made this calendar for myself. If you donate to one of the charities I mention and share a screenshot with me, you can download it too. I don’t want anything for it. It’s just a thank you for being kind.</p></li>
     <li><h3><a href="#gifts">Gift ideas</a></h3><p data-gifts="soon">Coming soon. I like the act of choosing a gift. It shows how much you appreciate someone.</p><p data-gifts="open" hidden>For the days when you want to give something and do not know what.</p></li>
+    <li data-journal hidden><h3><a href="#journal">Journal</a></h3><p>What I write about, when I want to share it.</p></li>
+    <li><h3><a href="#question">A question every week</a></h3><p>Something to think about, with a pen and lines to write on.</p></li>
     <li><h3>My handwriting</h3><p>I wrote an alphabet with a pen in a notebook. The handwritten words on these pages are made from it.</p></li>
     <li><h3>Notebooks and journals</h3><p>Coming soon. I’m working on my own stationery, for writing to the people you love and to yourself.</p></li>
   </ul>
@@ -241,6 +279,7 @@
 
 <script src="gifts.js"></script>
 <script src="drawings.js"></script>
+<script src="journal.js"></script>
 <script src="pen.js"></script>
 <script src="script.js"></script>
 </body>

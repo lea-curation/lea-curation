@@ -1,10 +1,12 @@
-// The pen on the landing page. Visitors drag it across the ruled lines.
-// Nothing they write is saved or sent.
-{
-  const area = document.getElementById('lines');
-  const canvas = document.getElementById('ink');
-  const pen = document.getElementById('pen');
-  const clear = document.getElementById('clear');
+// The pen. Visitors drag it across ruled lines, on the landing page and under the weekly question.
+// Nothing they write is sent, and nothing is kept unless they save the picture themselves.
+
+// Puts a pen on one sheet of lines. "begins" makes it write "Try it yourself" first.
+// "changed" is called with true once there is something on the sheet, and with false when it is empty again.
+function penOn(area, { begins = false, changed = () => {} } = {}) {
+  const canvas = area.querySelector('canvas');
+  let pen = area.querySelector('.pen');
+  if (!pen) { pen = document.querySelector('.pen').cloneNode(true); area.append(pen); }
   const draw = canvas.getContext('2d');
 
   // What the pen writes by itself at the start: "Try it yourself", in joined-up writing.
@@ -161,7 +163,7 @@
     draw.setTransform(sharp, 0, 0, sharp, 0, 0);
     draw.lineCap = draw.lineJoin = 'round';
     draw.strokeStyle = draw.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
-    if (first) return startWriting();
+    if (first && begins) return startWriting();
     if (practice.length) { cancelAnimationFrame(frame); frame = 0; practice = practiceLine(); written = Infinity; }
     redraw();
     movePen(strokes.at(-1)?.at(-1) || practice.at(-1)?.at(-1) || [w * .4, h * .55]);
@@ -196,8 +198,61 @@
     strokes.push(current.points);
     current = null;
     redraw();
-    clear.hidden = false;
+    changed(true);
   });
   area.addEventListener('pointercancel', () => { current = null; redraw(); });
-  clear.addEventListener('click', () => { strokes = []; clear.hidden = true; redraw(); movePen([width * .4, height * .55]); });
+
+  // What the rest of the page may do with this sheet
+  return {
+    clear() { strokes = []; changed(false); redraw(); movePen([width * .4, height * .55]); },
+    canvas,
+  };
+}
+
+// The landing page
+{
+  const clear = document.getElementById('clear');
+  const sheet = penOn(document.getElementById('lines'), { begins: true, changed: written => clear.hidden = !written });
+  clear.addEventListener('click', sheet.clear);
+}
+
+// The weekly question
+{
+  const buttons = document.getElementById('sheet-buttons');
+  const sheet = penOn(document.getElementById('sheet'), { changed: written => buttons.hidden = !written });
+  document.getElementById('new-sheet').addEventListener('click', sheet.clear);
+
+  // Put the question, the lines and the writing into one picture, and hand it to the visitor.
+  // All of it happens in their own browser.
+  document.getElementById('keep').addEventListener('click', () => {
+    const ink = sheet.canvas, picture = document.createElement('canvas'), draw = picture.getContext('2d');
+    const style = getComputedStyle(document.documentElement), colour = name => style.getPropertyValue(name).trim();
+    const sharp = ink.width / ink.clientWidth, line = parseFloat(style.getPropertyValue('--line')) * sharp, side = 28 * sharp;
+    const letters = `${line * .8}px Hand, serif`;
+    // break the question into lines that fit
+    draw.font = letters;
+    const rows = [''];
+    for (const word of document.querySelector('#question h1').textContent.split(' ')) {
+      const longer = `${rows.at(-1)} ${word}`.trim();
+      if (draw.measureText(longer).width > ink.width - side * 2 && rows.at(-1)) rows.push(word); else rows[rows.length - 1] = longer;
+    }
+    const top = line * (rows.length + 1);
+    picture.width = ink.width;
+    picture.height = top + ink.height + line;
+    draw.fillStyle = colour('--paper');
+    draw.fillRect(0, 0, picture.width, picture.height);
+    draw.fillStyle = colour('--rule');
+    for (let y = top + line; y < picture.height; y += line) draw.fillRect(0, y - sharp, picture.width, sharp);
+    draw.fillStyle = colour('--ink');
+    draw.font = letters;                 // changing the size of a canvas resets its font
+    rows.forEach((row, i) => draw.fillText(row, side, line * (i + 1.05)));
+    draw.drawImage(ink, 0, top);
+    picture.toBlob(file => {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'my-page.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    });
+  });
 }

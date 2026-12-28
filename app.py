@@ -10,7 +10,7 @@ from pathlib import Path
 import streamlit as st
 
 HERE = Path(__file__).parent
-SCRIPTS = ["gifts.js", "drawings.js", "pen.js", "script.js"]
+SCRIPTS = ["gifts.js", "drawings.js", "journal.js", "pen.js", "script.js"]
 FONTS = ["handwriting.woff2", "newsreader.woff2"]
 FILES = ["index.html", "style.css", *SCRIPTS, *FONTS]
 PICTURES = re.compile(r'src="(calendar/[^"]+\.(?:webp|jpg))"')

@@ -28,15 +28,48 @@ const $ = id => document.getElementById(id);
 // Texts marked "soon" show while GIFTS_OPEN is false, texts marked "open" when it is true
 for (const part of document.querySelectorAll('[data-gifts]')) part.hidden = part.dataset.gifts !== (GIFTS_OPEN ? 'open' : 'soon');
 
+/* ============ THIS WEEK'S QUESTION ============
+   Count the weeks since the first Monday. The remainder after dividing by the number of questions
+   says whose turn it is. With 12 questions, the first one comes back after 12 weeks. */
+const DAY = 24 * 60 * 60 * 1000;
+const now = new Date();
+const weeks = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(FIRST_MONDAY[0], FIRST_MONDAY[1] - 1, FIRST_MONDAY[2])) / DAY / 7);
+const turn = ((weeks % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length;   // never below zero, also before the first Monday
+for (const place of document.querySelectorAll('[data-question]')) place.textContent = QUESTIONS[turn];
+
+/* ============ THE JOURNAL ============
+   Shows one entry in full, and the others as a list under it. The tab appears with the first finished entry. */
+const entries = ENTRIES.filter(entry => SHOW_DRAFTS || !entry.draft);
+for (const part of document.querySelectorAll('[data-journal]')) part.hidden = !entries.length;
+function showEntry(address) {
+  const open = entries.find(entry => entry.address === address) || entries[0];
+  const make = (tag, text, look = '') => Object.assign(document.createElement(tag), { textContent: text, className: look });
+  const parts = [];
+  if (open.draft) parts.push(make('p', 'Draft. Only you can see this, in your preview.', 'draft'));
+  if (open.date) parts.push(make('p', open.date, 'soft'));
+  parts.push(make('h2', open.title));
+  for (const paragraph of open.text.trim().split(/\n\s*\n/)) parts.push(make('p', paragraph));
+  $('entry').replaceChildren(...parts);
+  $('entries').replaceChildren(...entries.filter(entry => entry !== open).map(entry => {
+    const link = make('a', entry.title);
+    link.href = `#journal/${entry.address}`;
+    link.append(make('span', entry.draft ? 'Draft' : entry.date, 'soft'));
+    return link;
+  }));
+}
+
 /* ============ TABS ============
    The part after # in the address says which view is open. */
-const VIEWS = ['home', 'gifts', 'about', 'calendar', 'letter'];
+const VIEWS = ['home', 'gifts', 'journal', 'question', 'about', 'calendar', 'letter'];
 function openView() {
   if ($('viewer').open) $('viewer').close();
-  const name = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  // #journal/back-to-the-fundamentals opens the journal at that entry
+  const [asked, entry] = location.hash.slice(1).split('/');
+  const name = VIEWS.includes(asked) && (asked !== 'journal' || entries.length) ? asked : 'home';
+  if (name === 'journal') showEntry(entry);
   for (const view of VIEWS) $(view).hidden = view !== name;
   for (const link of document.querySelectorAll('nav a')) {
-    const active = link.hash === (['gifts', 'about'].includes(name) ? '#' + name : '#home');
+    const active = link.hash === (['gifts', 'journal', 'about'].includes(name) ? '#' + name : '#home');
     active ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current');
   }
   scrollTo(0, 0);
