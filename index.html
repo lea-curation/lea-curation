@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>leaspacio</title>
-<meta name="description" content="Letters written by hand, a calendar that does some good, and a quiet place to find a gift idea.">
+<meta name="description" content="Letters written by hand, a calendar that does some good, and gift ideas, coming soon.">
 <!-- The picture and words shown when someone shares the link. They need the site's own web address in front of share.png,
      and they do not work on Streamlit, which takes its own picture of the app once a day. -->
 <meta property="og:title" content="leaspacio">
 <meta property="og:description" content="Take your time. Write it by hand.">
-<meta property="og:image" content="share.png">
+<!-- The sharing picture needs the full address of the site. Change both lines if the address changes -->
+<meta property="og:url" content="https://leaspacio.pages.dev/">
+<meta property="og:image" content="https://leaspacio.pages.dev/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -46,7 +48,7 @@
     <article>
       <a class="picture" href="#calendar" aria-label="See the 2027 calendar"><img src="calendar/cover.webp" width="1100" height="810" alt="Three pages of the calendar, with February and its red bookshelf on top"></a>
       <h2>The 2027 calendar</h2>
-      <p>Twelve months for your phone and as PDFs, each with its own photograph.</p>
+      <p>I made it for myself: twelve months, each with its own photograph, for your phone and as PDFs.</p>
       <p class="price" id="calendar-price"></p>
       <a class="button" href="#calendar">See the calendar</a>
     </article>
@@ -59,7 +61,7 @@
           <circle cx="160" cy="172" r="13" fill="url(#hg)"/>
           <path d="M40 214h240" fill="none"/></g></svg>
       </div>
-      <h2>A letter for you</h2>
+      <h2>Warmth, a letter for you</h2>
       <p>Tell me a little about yourself, and I will write to you by hand. It comes by post, or as a picture.</p>
       <p class="price" id="letter-price"></p>
       <a class="button" href="#letter">Ask for a letter</a>
@@ -78,6 +80,9 @@
 <!-- ============ Second tab: gift ideas ============ -->
 <main id="gifts" class="view" hidden>
   <h1 class="hand">Gift ideas</h1>
+  <!-- GIFTS_OPEN at the top of script.js decides which of the two shows: "soon" or "open" -->
+  <p class="lead" data-gifts="soon">Coming soon. I like the act of choosing a gift. It shows how much you appreciate someone.</p>
+  <div data-gifts="open" hidden>
   <p id="sentence">
     Something for <select id="who" aria-label="Who it is for"></select>
     for <select id="occasion" aria-label="Occasion"></select>,
@@ -89,6 +94,7 @@
   <ul id="list"></ul>
   <button type="button" id="more" class="button plain" hidden>Show more ideas</button>
   <p id="credit" class="soft"></p>
+  </div>
 </main>
 
 <!-- ============ The calendar: give, tell Lea, download; then all twelve months ============ -->
@@ -101,8 +107,9 @@
   <div id="gift">
     <div class="phone"><img id="phone-picture" src="calendar/phone-02-february.jpg" width="520" height="1127" alt="February 2027 for a phone: space for the clock, the red bookcase, and the dates below"></div>
     <div>
-      <h2>All twelve months, for a little kindness</h2>
-      <p>Pictures for your phone, with space for the clock, and the pages as PDFs. You cannot buy the calendar from me. Give something to children who need it, tell me about it, and it is yours.</p>
+      <h2>A thank you for being kind</h2>
+      <p>I made this calendar for myself. If you donate to one of the charities below and share a screenshot with me, you can download it too. I don’t want anything for it. It’s just a thank you for being kind.</p>
+      <p class="soft">You get all twelve months: pictures for your phone, with space for the clock, and the pages as PDFs.</p>
       <ol id="steps">
         <li>
           <h3>Give what you can</h3>
@@ -170,6 +177,7 @@
   <div>
     <a class="back" href="#home">Back</a>
     <h1 class="hand">Dear you,</h1>
+    <p>This is Warmth, because a handwritten letter can keep you going. It can be a gift to yourself.</p>
     <p>Tell me a little about yourself. I will read it, sit down with a pen, and write a letter that is meant for you and nobody else.</p>
     <p>I write every letter myself. No templates, and no machine writes it for me.</p>
     <p class="hand sign">Lea</p>
@@ -198,28 +206,28 @@
 
 <!-- ============ About ============ -->
 <main id="about" class="view" hidden>
-  <h1 class="hand">Hello, I am Lea.</h1>
+  <h1 class="hand">Back to the fundamentals.</h1>
   <div id="story">
-    <p class="lead">Everything goes around fast. leaspacio is my way of staying grounded, with paper, a pen and a little time.</p>
-    <p>I like documenting things a little too much. I journal every day. It helps me look back and reflect, grow, let go of things a little more easily, and sleep better. I am learning to look forward to things, and to appreciate more.</p>
-    <p>I believe that analogue still works, and that it is important to put love and feelings into writing. You can write to someone you love. You can also write to yourself.</p>
+    <p class="lead">Hello, I’m Lea. I like documenting things a little too much, and I’ve been journaling every day for years.</p>
+    <p>In the era of AI, I started writing even more, to let go of my dependency on it. It helps me reflect and digest things I didn’t know I’d had in me for a while. I let go a little easier, and I sleep better too.</p>
+    <p>leaspacio is my name and <i lang="es">espacio</i>, Spanish for space. It’s a safe space for me, and for anyone else who wants to express themselves.</p>
+    <p>I’m starting by sharing my work and helping the people who need it most. That’s where <a href="#letter">Warmth</a> comes in: tell me a little about yourself, and I’ll write you a letter by hand, because a handwritten letter can keep you going. 10% of what you pay for it goes to charity.</p>
+    <p>Then I’ll slowly start sharing what I’ve been envisioning. If there’s anything you’d like to work on with me, let me know <a href="mailto:leaspacio@gmail.com" target="_blank" rel="noopener">here</a>.</p>
+    <p class="soft">leaspacio@gmail.com</p>
   </div>
-  <section id="name">
-    <p class="hand">Lea, espacio, leaspacio.</p>
-    <p>leaspacio is my own name and espacio, the Spanish word for space, put together. I want this to be a safe space where everyone can create, speak, connect and reflect. It starts with sharing and writing, and it will keep growing.</p>
+  <section id="yours">
+    <!-- The Korean word is drawn from Lea’s own notebook, because the handwriting font has no Korean letters -->
+    <p class="hand">This is your <svg class="studio" viewBox="20 31 451 214" role="img" aria-label="작업실" lang="ko"><path d="M28 65C52 60 77 56 107 51C91 71 57 100 32 130M70 101C76 114 85 127 96 137M128 40C129 64 126 99 131 128M131 94C145 96 158 99 169 103M59 170C74 179 115 171 137 171C145 170 145 175 143 183C139 201 139 221 138 236M238 64C219 57 201 78 199 97C198 113 210 119 223 120C240 120 249 111 250 92C251 75 247 68 238 64ZM253 71C270 73 283 68 303 72M306 43C302 76 301 111 305 137M249 151C248 180 246 205 243 226M303 167C295 185 300 216 304 237M249 198C264 199 281 199 296 197M255 237C270 236 287 235 304 237M380 62C373 78 366 97 361 111M376 77C390 85 403 96 418 103M437 39C437 66 441 95 444 116M371 141C401 144 427 137 450 139C457 140 457 144 455 150C454 158 452 168 452 173C451 182 448 185 440 184C422 183 403 175 394 176C387 178 387 184 387 192C387 210 390 222 399 228C416 236 442 228 463 224"/></svg> too.</p>
+    <p class="soft">The Korean word means studio, a place to work and make things.</p>
   </section>
   <h2>What you will find here</h2>
   <ul id="found">
-    <li><h3><a href="#letter">Letters</a></h3><p>You tell me a little about yourself. I sit down with a pen and write to you, and only to you.</p></li>
-    <li><h3><a href="#calendar">The 2027 calendar</a></h3><p>Twelve months with a photograph each. You cannot buy it. Give something to children who need it, tell me about it, and it is yours.</p></li>
-    <li><h3><a href="#gifts">Gift ideas</a></h3><p>For the days when you want to give something and do not know what.</p></li>
+    <li><h3><a href="#letter">Warmth letters</a></h3><p>Written for you and nobody else. By post, or as a picture.</p></li>
+    <li><h3><a href="#calendar">The 2027 calendar</a></h3><p>I made this calendar for myself. If you donate to one of the charities I mention and share a screenshot with me, you can download it too. I don’t want anything for it. It’s just a thank you for being kind.</p></li>
+    <li><h3><a href="#gifts">Gift ideas</a></h3><p data-gifts="soon">Coming soon. I like the act of choosing a gift. It shows how much you appreciate someone.</p><p data-gifts="open" hidden>For the days when you want to give something and do not know what.</p></li>
     <li><h3>My handwriting</h3><p>I wrote an alphabet with a pen in a notebook. The handwritten words on these pages are made from it.</p></li>
+    <li><h3>Notebooks and journals</h3><p>Coming soon. I’m working on my own stationery, for writing to the people you love and to yourself.</p></li>
   </ul>
-  <section id="next">
-    <p class="hand">Soon there will be notebooks and journals, too.</p>
-    <p>I am working on my own stationery, for writing to the people you love and to yourself. Until then, your comments keep me going. Thank you for every one of them.</p>
-    <p class="hand sign">Lea</p>
-  </section>
 </main>
 
 <!-- One month, larger. Opens when a month is chosen -->

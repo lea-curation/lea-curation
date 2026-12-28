@@ -20,7 +20,13 @@ const CAUSES = [
 // Never put the address of the download itself in here: everyone can read this file.
 const NEWS_FORM = '';
 
+// The Gift ideas tab. false shows "Coming soon"; change it to true to bring back the gift finder.
+const GIFTS_OPEN = false;
+
 const $ = id => document.getElementById(id);
+
+// Texts marked "soon" show while GIFTS_OPEN is false, texts marked "open" when it is true
+for (const part of document.querySelectorAll('[data-gifts]')) part.hidden = part.dataset.gifts !== (GIFTS_OPEN ? 'open' : 'soon');
 
 /* ============ TABS ============
    The part after # in the address says which view is open. */
@@ -38,7 +44,7 @@ function openView() {
 addEventListener('hashchange', openView);
 
 /* ============ PRICES ============ */
-$('calendar-price').textContent = 'Yours when you give something to a good cause.';
+$('calendar-price').textContent = 'Yours when you donate, as a thank you for being kind.';
 const charity = LETTER.charity || 'charity';
 const letterPrices = [LETTER.pricePost && `${LETTER.pricePost} by post`, LETTER.priceDigital && `${LETTER.priceDigital} digital`].filter(Boolean).join(', ');
 $('letter-price').textContent = `${letterPrices ? letterPrices + '.' : 'Price to come.'} I give ${LETTER.donate}% of it to ${charity}.`;
